@@ -24,3 +24,12 @@ hello.o: In function `__static_initialization_and_destruction_0(int, int)':
 hello.C:(.text+0x5aa): undefined reference to `__dso_handle'
 ld: test: hidden symbol `__dso_handle' isn't defined
 ld: final link failed: Bad value
+
+
+
+#### undefined reference to Wt::WRun
+g++ -o test  hello.o -lc -lwt -lboost_signals  -L/usr/lib/x86_64-linux-gnu -lstdc++ -l gcc_s
+hello.o: In function `main':
+hello.C:(.text+0x543): undefined reference to `Wt::WRun(int, char**, boost::function<Wt::WApplication* (Wt::WEnvironment const&)>)'
+collect2: error: ld returned 1 exit status
+cadm@alpha:~/tmp/hello$ g++ -o test  hello.o -lc -lwt -lboost_signals  -L/usr/lib/x86_64-linux-gnu -lstdc++ -l gcc_s -lwthttp
